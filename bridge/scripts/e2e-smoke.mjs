@@ -14,7 +14,7 @@ import { WebSocket } from 'ws';
 const port = Number(process.env.ACPILOT_PORT || 47810);
 const tokenFile = path.join(process.env.ACPILOT_HOME || path.join(os.homedir(), '.acpilot'), 'token');
 const token = process.env.ACPILOT_TOKEN || fs.readFileSync(tokenFile, 'utf8').trim();
-const prompt = process.argv[2] || '请调用 browser_tabs 工具，列出当前浏览器的标签页，然后告诉我第一个标签页的标题。只回答标题。';
+const prompt = process.argv[2] || '请调用 acpilot_browser_tabs 工具，列出当前浏览器的标签页，然后告诉我第一个标签页的标题。只回答标题。';
 
 const ws = new WebSocket(`ws://127.0.0.1:${port}`);
 let finalText = '';
@@ -55,7 +55,7 @@ ws.on('message', raw => {
     if (msg.tabId !== 'smoke-tab') return;
     console.log(`\n[smoke] tool_call ${msg.name} ${JSON.stringify(msg.args)} (${msg.summary})`);
     let result;
-    if (msg.name === 'browser_tabs') {
+    if (msg.name === 'acpilot_browser_tabs') {
       result = {
         ok: true,
         text: JSON.stringify([
@@ -63,7 +63,7 @@ ws.on('message', raw => {
           { id: 102, index: 1, active: false, title: 'Second Tab', url: 'https://example.org/' },
         ]),
       };
-    } else if (msg.name === 'browser_snapshot') {
+    } else if (msg.name === 'acpilot_browser_snapshot') {
       result = {
         ok: true,
         text: JSON.stringify({

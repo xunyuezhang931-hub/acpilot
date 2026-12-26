@@ -143,7 +143,7 @@ const BROWSER_TOOL_LABELS: Record<string, { label: string; icon: string }> = {
   browser_scroll: { label: '滚动页面', icon: 'scroll' },
   browser_screenshot: { label: '截取页面', icon: 'camera' },
 };
-const BROWSER_RE = /acpilot-browser|browser_(tabs|snapshot|navigate|click|type|scroll|screenshot)\b/i;
+const BROWSER_RE = /acpilot-browser|(?:acpilot_)?browser_(tabs|snapshot|navigate|click|type|scroll|screenshot)\b/i;
 
 // ----------------------------------------------------------------------------- helpers
 
@@ -230,14 +230,14 @@ function extractToolText(payload: any): string {
 }
 
 function cleanToolName(title: string): string {
-  const matched = /browser_(tabs|snapshot|navigate|click|type|scroll|screenshot)\b/i.exec(title);
+  const matched = /(?:acpilot_)?browser_(tabs|snapshot|navigate|click|type|scroll|screenshot)\b/i.exec(title);
   if (matched) return matched[0].toLowerCase();
   const withoutPrefix = title.replace(/^acpilot-browser\s*[:·./-]?\s*/i, '').trim();
   return withoutPrefix || title || '工具';
 }
 
 function toolDisplay(item: ToolItem): { label: string; icon: string; detail: string } {
-  const known = BROWSER_TOOL_LABELS[item.name];
+  const known = BROWSER_TOOL_LABELS[item.name.replace(/^acpilot_/, '')];
   if (known) return { label: known.label, icon: known.icon, detail: item.summary || '' };
   return { label: item.name || '工具', icon: 'tool', detail: item.summary && item.summary !== item.name ? item.summary : '' };
 }

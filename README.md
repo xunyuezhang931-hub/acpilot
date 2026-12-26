@@ -15,7 +15,7 @@ ACPilot 是一个 **Chromium 侧边栏扩展 + 本地 Node 桥**。桥通过 [Ag
 - **权限模式**：
   - `全部允许`（默认，`bypass_permissions`）：浏览器工具直接执行，不再逐步弹确认。
   - `总是询问`（`default`）：每个浏览器工具都确认。
-  - `风险时询问`（`auto`）：只对 `browser_click` / `browser_type` 等会改变页面的操作确认。
+  - `风险时询问`（`auto`）：只对 `acpilot_browser_click` / `acpilot_browser_type` 等会改变页面的操作确认。
   - `仅规划`（`plan`）：禁止修改页面，只允许读取和规划。
   - 确认卡片支持「拒绝 / 允许一次 / 始终允许」，选「始终允许」后切到全部允许。
 - **模型与推理强度**：发送第一条消息后，可在底部菜单切换 ACP Agent 暴露的模型与推理强度（低 / 中 / 高 / 超高 / 最大）。
@@ -44,13 +44,13 @@ ACP Agent ── MCP stdio helper ──unix socket──▶ bridge ──▶ si
 
 | 工具 | 作用 | 权限 |
 | --- | --- | --- |
-| `browser_tabs` | 列出当前窗口标签页（id、标题、URL、是否激活） | 只读 |
-| `browser_snapshot` | 读取当前页面：标题、URL、正文摘录、可见可交互元素 `[e1]…` | 只读 |
-| `browser_navigate` | 让标签页跳转到 http(s) URL | 只读 |
-| `browser_click` | 点击快照中的元素 `eN` | 会改页面 |
-| `browser_type` | 在输入框/文本域/contenteditable 中填字，可选按 Enter 提交 | 会改页面 |
-| `browser_scroll` | 上/下滚动约一屏 | 只读 |
-| `browser_screenshot` | 截取标签页可见区域 PNG | 只读 |
+| `acpilot_browser_tabs` | 列出当前窗口标签页（id、标题、URL、是否激活） | 只读 |
+| `acpilot_browser_snapshot` | 读取当前页面：标题、URL、正文摘录、可见可交互元素 `[e1]…` | 只读 |
+| `acpilot_browser_navigate` | 让标签页跳转到 http(s) URL | 只读 |
+| `acpilot_browser_click` | 点击快照中的元素 `eN` | 会改页面 |
+| `acpilot_browser_type` | 在输入框/文本域/contenteditable 中填字，可选按 Enter 提交 | 会改页面 |
+| `acpilot_browser_scroll` | 上/下滚动约一屏 | 只读 |
+| `acpilot_browser_screenshot` | 截取标签页可见区域 PNG | 只读 |
 
 ## 快速开始
 
@@ -117,7 +117,7 @@ npm run build
 ```bash
 npm run typecheck      # 扩展 TypeScript 检查
 npm run build          # 构建扩展到 extension/.output/chrome-mv3
-npm run smoke -- "调用 browser_tabs 看看我开着几个标签页"   # 需要先启动桥；用假扩展回包验证 ACP+MCP 链路
+npm run smoke -- "调用 acpilot_browser_tabs 看看我开着几个标签页"   # 需要先启动桥；用假扩展回包验证 ACP+MCP 链路
 ```
 
 目录：

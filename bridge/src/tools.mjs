@@ -4,16 +4,16 @@
  */
 export const BROWSER_TOOLS = [
   {
-    name: 'browser_tabs',
+    name: 'acpilot_browser_tabs',
     description:
       'List the tabs in the user\'s Chrome window (id, title, url, active). Call this first to find which tab to work on.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     mutating: false,
   },
   {
-    name: 'browser_snapshot',
+    name: 'acpilot_browser_snapshot',
     description:
-      'Read the current page. Returns the page title, URL, a text excerpt, and a numbered list of interactive elements `[eN]`. Use these refs with browser_click / browser_type. Refs are invalid after the page changes, so take a fresh snapshot before acting.',
+      'Read the current page. Returns the page title, URL, a text excerpt, and a numbered list of interactive elements `[eN]`. Use these refs with acpilot_browser_click / browser_type. Refs are invalid after the page changes, so take a fresh snapshot before acting.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -24,7 +24,7 @@ export const BROWSER_TOOLS = [
     mutating: false,
   },
   {
-    name: 'browser_navigate',
+    name: 'acpilot_browser_navigate',
     description: 'Navigate a tab to a URL. Defaults to the active tab.',
     inputSchema: {
       type: 'object',
@@ -38,13 +38,13 @@ export const BROWSER_TOOLS = [
     mutating: false,
   },
   {
-    name: 'browser_click',
+    name: 'acpilot_browser_click',
     description:
-      'Click an interactive element previously shown by browser_snapshot, addressed by its ref (e.g. "e3"). Asks the user for approval.',
+      'Click an interactive element previously shown by acpilot_browser_snapshot, addressed by its ref (e.g. "e3"). Asks the user for approval.',
     inputSchema: {
       type: 'object',
       properties: {
-        ref: { type: 'string', description: 'Element ref from the latest browser_snapshot, e.g. e3.' },
+        ref: { type: 'string', description: 'Element ref from the latest acpilot_browser_snapshot, e.g. e3.' },
         tabId: { type: 'number', description: 'Tab to act on. Defaults to the active tab.' },
       },
       required: ['ref'],
@@ -53,13 +53,13 @@ export const BROWSER_TOOLS = [
     mutating: true,
   },
   {
-    name: 'browser_type',
+    name: 'acpilot_browser_type',
     description:
-      'Focus an input/textarea/contenteditable shown by browser_snapshot and replace its text. Set submit=true to press Enter afterwards. Asks the user for approval.',
+      'Focus an input/textarea/contenteditable shown by acpilot_browser_snapshot and replace its text. Set submit=true to press Enter afterwards. Asks the user for approval.',
     inputSchema: {
       type: 'object',
       properties: {
-        ref: { type: 'string', description: 'Element ref from the latest browser_snapshot, e.g. e4.' },
+        ref: { type: 'string', description: 'Element ref from the latest acpilot_browser_snapshot, e.g. e4.' },
         text: { type: 'string', description: 'Text to enter.' },
         submit: { type: 'boolean', description: 'Press Enter after typing.' },
         tabId: { type: 'number', description: 'Tab to act on. Defaults to the active tab.' },
@@ -70,7 +70,7 @@ export const BROWSER_TOOLS = [
     mutating: true,
   },
   {
-    name: 'browser_scroll',
+    name: 'acpilot_browser_scroll',
     description: 'Scroll the page up or down by roughly one viewport.',
     inputSchema: {
       type: 'object',
@@ -84,7 +84,7 @@ export const BROWSER_TOOLS = [
     mutating: false,
   },
   {
-    name: 'browser_screenshot',
+    name: 'acpilot_browser_screenshot',
     description: 'Capture the visible area of a tab as a PNG screenshot.',
     inputSchema: {
       type: 'object',
@@ -108,19 +108,19 @@ export function isMutatingTool(name) {
 
 export function toolSummary(name, args = {}) {
   switch (name) {
-    case 'browser_tabs':
+    case 'acpilot_browser_tabs':
       return '查看标签页';
-    case 'browser_snapshot':
+    case 'acpilot_browser_snapshot':
       return args.tabId ? `读取页面 #${args.tabId}` : '读取当前页面';
-    case 'browser_navigate':
+    case 'acpilot_browser_navigate':
       return `打开 ${truncate(String(args.url ?? ''), 60)}`;
-    case 'browser_click':
+    case 'acpilot_browser_click':
       return `点击 ${args.ref ?? '?'}`;
-    case 'browser_type':
+    case 'acpilot_browser_type':
       return `输入到 ${args.ref ?? '?'}：${truncate(String(args.text ?? ''), 32)}`;
-    case 'browser_scroll':
+    case 'acpilot_browser_scroll':
       return args.direction === 'up' ? '向上滚动' : '向下滚动';
-    case 'browser_screenshot':
+    case 'acpilot_browser_screenshot':
       return '截取当前页面';
     default:
       return name;

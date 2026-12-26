@@ -351,6 +351,9 @@ async function ensureAcp() {
             replay: Boolean(tab.replaying),
           });
         } else if (activity.kind === 'raw-update') {
+          if (process.env.ACPILOT_DEBUG && /^tool_call/.test(activity.sessionUpdate)) {
+            log('raw tool update', JSON.stringify(activity.payload).slice(0, 4000));
+          }
           recordEvent(tab, {
             kind: 'session_update',
             update: activity.sessionUpdate,
@@ -566,11 +569,11 @@ async function ensureSession(tabId, opts = {}) {
 function asBrowserTask(text) {
   return [
     '你正在 ACPilot Chrome 侧边栏中工作，用户就在浏览器旁。',
-    '本次会话已注入 MCP server「acpilot-browser」，提供以下浏览器工具：browser_tabs、browser_snapshot、browser_navigate、browser_click、browser_type、browser_scroll、browser_screenshot。',
+    '本次会话已注入 MCP server「acpilot-browser」，提供以下浏览器工具：acpilot_browser_tabs、acpilot_browser_snapshot、acpilot_browser_navigate、acpilot_browser_click、acpilot_browser_type、acpilot_browser_scroll、acpilot_browser_screenshot。',
     '请遵守：',
-    '1. 凡是与当前浏览器、标签页、网页内容有关的请求，必须直接调用 acpilot-browser 的浏览器工具来读取或操作真实页面。',
+    '1. 凡是与当前浏览器、标签页、网页内容有关的请求，必须直接调用 acpilot-browser 提供的、带 acpilot_ 前缀的浏览器工具（如 acpilot_browser_tabs）来读取或操作真实页面；不要调用名称中带 browser_tabsList 的其他工具。',
     '2. 不要使用 Bash、终端、文件系统、网络搜索或其他工具来代替浏览器工具，也不要凭空猜测页面内容。',
-    '3. browser_click 与 browser_type 等会改变页面的操作由用户设置的权限模式控制；如果用户拒绝，请立即停下并说明。',
+    '3. acpilot_browser_click 与 acpilot_browser_type 等会改变页面的操作由用户设置的权限模式控制；如果用户拒绝，请立即停下并说明。',
     '4. 用户使用中文时用中文回答，回答要简洁。',
     '',
     '用户请求：',

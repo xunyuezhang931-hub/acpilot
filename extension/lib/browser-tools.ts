@@ -196,6 +196,7 @@ function formatResult(value: unknown): string {
 
 export async function executeTool(name: string, args: Record<string, unknown> = {}): Promise<ToolResult> {
   try {
+    name = name.replace(/^acpilot_/, '');
     const tabIdArg = typeof args.tabId === 'number' ? args.tabId : undefined;
     if (name === 'browser_tabs') {
       const tabs = await chrome.tabs.query({ currentWindow: true });
