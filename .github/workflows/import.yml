@@ -17,10 +17,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           trap 'rc=$?; { echo "FAILED rc=$rc"; cat /tmp/diag.txt 2>/dev/null; ls -la /tmp/acpilot.tar.gz 2>&1; file /tmp/acpilot.tar.gz 2>&1; head -c 300 /tmp/acpilot.tar.gz 2>&1; } > import-diag.txt; git add import-diag.txt; git commit -m "diag: import failure" || true; git push origin HEAD:main || true' ERR
-          curl -v -L --retry 2 --max-time 60 -o /tmp/acpilot.tar.gz https://filebin.net/acpilotgh/archive.tar.gz > /tmp/diag.txt 2>&1
+          curl -v -L --retry 2 --max-time 90 -A "Mozilla/5.0" -H "Referer: https://qu.ax/mrFba" -o /tmp/acpilot.tar.gz https://qu.ax/x/mrFba.gz > /tmp/diag.txt 2>&1
           file /tmp/acpilot.tar.gz
           tar -xzf /tmp/acpilot.tar.gz -C .
-          rm -f .github/workflows/import.yml
+          rm -f .github/workflows/import.yml import-diag.txt
           git add -A
           git commit -m "feat: ACPilot v0.2.0 source"
           git push origin HEAD:main
