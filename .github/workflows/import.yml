@@ -1,0 +1,23 @@
+name: Import source
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: github.event.head_commit.message == 'bootstrap: import ACPilot source'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and extract source archive
+        run: |
+          curl -fsSL -o /tmp/acpilot.tar.gz https://litter.catbox.moe/pe7jjq.gz
+          tar -xzf /tmp/acpilot.tar.gz -C .
+          rm -f .github/workflows/import.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat: ACPilot v0.2.0 source"
+          git push origin HEAD:main
