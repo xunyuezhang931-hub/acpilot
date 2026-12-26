@@ -13,24 +13,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch and extract source archive
         run: |
-          set +e
-          curl -v -L --retry 2 --max-time 60 -o /tmp/acpilot.tar.gz https://filebin.net/acpilotgh/archive.tar.gz > /tmp/diag.txt 2>&1
-          rc=$?
-          echo "curl_rc=$rc" >> /tmp/diag.txt
-          ls -la /tmp/acpilot.tar.gz >> /tmp/diag.txt 2>&1
-          if [ "$rc" -ne 0 ]; then
-            cp /tmp/diag.txt import-diag.txt
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add import-diag.txt
-            git commit -m "diag: fetch failure" || true
-            git push origin HEAD:main || true
-            exit 1
-          fi
-          tar -xzf /tmp/acpilot.tar.gz -C .
-          rm -f .github/workflows/import.yml
+          set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          trap 'rc=$?; { echo "FAILED rc=$rc"; cat /tmp/diag.txt 2>/dev/null; ls -la /tmp/acpilot.tar.gz 2>&1; file /tmp/acpilot.tar.gz 2>&1; head -c 300 /tmp/acpilot.tar.gz 2>&1; } > import-diag.txt; git add import-diag.txt; git commit -m "diag: import failure" || true; git push origin HEAD:main || true' ERR
+          curl -v -L --retry 2 --max-time 60 -o /tmp/acpilot.tar.gz https://filebin.net/acpilotgh/archive.tar.gz > /tmp/diag.txt 2>&1
+          file /tmp/acpilot.tar.gz
+          tar -xzf /tmp/acpilot.tar.gz -C .
+          rm -f .github/workflows/import.yml
           git add -A
           git commit -m "feat: ACPilot v0.2.0 source"
           git push origin HEAD:main
