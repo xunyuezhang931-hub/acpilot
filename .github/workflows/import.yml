@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch and extract source archive
         run: |
-          curl -fsSL -o /tmp/acpilot.tar.gz https://litter.catbox.moe/pe7jjq.gz
+          curl -fsSL --retry 3 -o /tmp/acpilot.tar.gz https://filebin.net/acpilotgh/archive.tar.gz
           tar -xzf /tmp/acpilot.tar.gz -C .
           rm -f .github/workflows/import.yml
           git config user.name "github-actions[bot]"
