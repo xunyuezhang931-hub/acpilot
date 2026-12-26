@@ -1,0 +1,17 @@
+{
+  "name": "acpilot",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Put any ACP-compatible agent into your real Chrome sidebar — read pages, click, type, with approval before consequential actions.",
+  "license": "MIT",
+  "scripts": {
+    "setup": "npm install --prefix bridge && npm install --prefix extension",
+    "bridge": "node bridge/src/index.mjs",
+    "build": "npm --prefix extension run build",
+    "typecheck": "npm --prefix extension run typecheck",
+    "smoke": "node bridge/scripts/e2e-smoke.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

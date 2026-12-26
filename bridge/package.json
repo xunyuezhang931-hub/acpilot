@@ -1,0 +1,17 @@
+{
+  "name": "acpilot-bridge",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Local ACP <-> browser bridge for ACPilot sidebar extension",
+  "type": "module",
+  "bin": {
+    "acpilot-bridge": "src/index.mjs"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
