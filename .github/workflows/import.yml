@@ -2,8 +2,7 @@ name: Import source
 
 on: push
 
-permissions:
-  contents: write
+permissions: write-all
 
 jobs:
   sync:
@@ -16,8 +15,8 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          trap 'rc=$?; { echo "FAILED rc=$rc"; cat /tmp/diag.txt 2>/dev/null; ls -la /tmp/acpilot.tar.gz 2>&1; file /tmp/acpilot.tar.gz 2>&1; head -c 300 /tmp/acpilot.tar.gz 2>&1; } > import-diag.txt; git add import-diag.txt; git commit -m "diag: import failure" || true; git push origin HEAD:main || true' ERR
-          curl -v -L --retry 2 --max-time 90 -A "Mozilla/5.0" -H "Referer: https://qu.ax/mrFba" -o /tmp/acpilot.tar.gz https://qu.ax/x/mrFba.gz > /tmp/diag.txt 2>&1
+          trap 'rc=$?; { echo "FAILED rc=$rc"; echo "== dns =="; getent hosts qu.ax 2>&1 || true; echo "== curl =="; cat /tmp/diag.txt 2>/dev/null; ls -la /tmp/acpilot.tar.gz 2>&1; file /tmp/acpilot.tar.gz 2>&1; } > import-diag.txt; git add import-diag.txt; git commit -m "diag: import failure" || true; git push origin HEAD:main || true' ERR
+          curl -4 -v -L --retry 2 --connect-timeout 10 --max-time 60 -A "Mozilla/5.0" -H "Referer: https://qu.ax/mrFba" -o /tmp/acpilot.tar.gz https://qu.ax/x/mrFba.gz > /tmp/diag.txt 2>&1
           file /tmp/acpilot.tar.gz
           tar -xzf /tmp/acpilot.tar.gz -C .
           rm -f .github/workflows/import.yml import-diag.txt
